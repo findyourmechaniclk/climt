@@ -25,6 +25,11 @@ jobs:
       - uses: quarto-dev/quarto-actions/setup@v2
         with:
           version: 1.10.18
+      - name: Cache pip dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('pyproject.toml') }}
       - name: Install climt + docs deps
         run: |
           pip install "griffe<2.0" quartodoc pyyaml jupyter matplotlib numpy \
